@@ -11,8 +11,7 @@ public class User {
     private String password;
     private String email;
 
-    public User(Long id, String username, String password, String email) {
-        this.id = id;
+    public User(String username, String password, String email) {
         this.username = username;
         this.password = password;
         this.email = email;
@@ -35,10 +34,6 @@ public class User {
 
     public String getEmail() {
         return email;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public void setUsername(String username) {
