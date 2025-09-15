@@ -1,8 +1,9 @@
 package pet.timetable.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import pet.timetable.dto.request.RegistrationRequestDTO;
+import pet.timetable.dto.request.UpdateRequestDTO;
+import pet.timetable.dto.response.UserDTO;
 import pet.timetable.entity.User;
 import pet.timetable.service.UserService;
 
@@ -22,4 +23,26 @@ public class UserController {
     public List<User> printAllUsers(){
         return userService.getAllUsers();
     }
+
+    @PostMapping
+    public UserDTO Register(@RequestBody RegistrationRequestDTO request){
+        return userService.createUser(request);
+    }
+
+    @GetMapping("/{id}")
+    public UserDTO GetUser(@PathVariable Long id){
+        return userService.getUser(id);
+    }
+
+    @PatchMapping("/{id}")
+    public UserDTO ModifyUser(@PathVariable Long id,
+                              @RequestBody UpdateRequestDTO request){
+        return userService.updateUser(id,request);
+    }
+
+    @DeleteMapping("/{id}")
+    public void DeleteUser(@PathVariable Long id){
+        userService.deleteUser(id);
+    }
+
 }
